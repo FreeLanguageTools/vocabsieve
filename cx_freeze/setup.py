@@ -38,6 +38,7 @@ build_exe_options = {
         "lzo",
         "readmdict",
         "packaging",
+        "pydoc",
         "waitress"
     ],
     "include_files": include_files,
