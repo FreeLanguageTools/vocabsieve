@@ -1,6 +1,6 @@
 from functools import lru_cache
 import requests
-from .constants import FORVO_HEADERS
+from .constants import DEFAULT_HEADERS, FORVO_HEADERS
 
 
 @lru_cache(maxsize=5000)
@@ -12,6 +12,6 @@ def cached_get(url, forvo_headers=False):
     if forvo_headers:
         res = requests.get(url, headers=FORVO_HEADERS, timeout=10)
     else:
-        res = requests.get(url, timeout=10)
+        res = requests.get(url, headers=DEFAULT_HEADERS, timeout=10)
     res.raise_for_status()
     return res
