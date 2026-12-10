@@ -1,3 +1,4 @@
+import importlib.metadata
 import os
 
 from bidict import bidict
@@ -7,6 +8,13 @@ DEBUG_ENV = os.environ.get("VOCABSIEVE_DEBUG", "")
 
 FORVO_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.95 Safari/537.36'
+}
+
+# Wikimedia answers 403 to generic agents such as "python-requests/x.y" and asks
+# clients to name themselves and give a contact (https://w.wiki/4wJS).
+DEFAULT_HEADERS = {
+    'User-Agent': 'VocabSieve/{} (https://github.com/FreeLanguageTools/vocabsieve)'.format(
+        importlib.metadata.version('vocabsieve'))
 }
 
 # Note: Do NOT edit this line directly! Patch below instead.
